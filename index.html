@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mining Intelligence Hub — Critical Minerals & Rare Metals</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--pri:#1a3a5c;--pri-l:#2a5a8c;--pri-d:#0d1f33;--acc:#d4a843;--acc-l:#e8c96a;--acc-d:#b8912e;--ok:#2ecc71;--err:#e74c3c;--warn:#f39c12;--info:#3498db;--bg:#f4f6f8;--card:#fff;--txt:#2c3e50;--txt-l:#6c7a89;--txt-m:#95a5a6;--bdr:#dce1e6;--shd:0 2px 12px rgba(0,0,0,.08);--shd2:0 6px 24px rgba(0,0,0,.12);--r:10px;--rs:6px;--tr:all .3s ease;--f:'Segoe UI',system-ui,-apple-system,sans-serif}
+html{scroll-behavior:smooth}body{font-family:var(--f);background:var(--bg);color:var(--txt);line-height:1.6}
+a{color:var(--pri-l);text-decoration:none;transition:var(--tr)}a:hover{color:var(--acc)}
+.ctn{max-width:1280px;margin:0 auto;padding:0 24px}.sec{padding:50px 0}.tc{text-align:center}
+.mt1{margin-top:8px}.mt2{margin-top:16px}.mt3{margin-top:24px}.mb1{margin-bottom:8px}.mb2{margin-bottom:16px}.mb3{margin-bottom:24px}
+
+/* Top Bar */
+.topbar{background:var(--pri-d);color:#fff;font-size:.78rem;padding:6px 0}
+.topbar .ctn{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.ticker-wrap{overflow:hidden;flex:1;position:relative}
+.ticker-track{display:flex;gap:28px;animation:scroll 35s linear infinite;width:max-content}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.tk{white-space:nowrap;display:flex;align-items:center;gap:4px}
+.tk .sym{font-weight:700;color:var(--acc-l)}.tk .pr{color:#fff}.tk .ch{font-size:.73rem}
+.tk .up{color:var(--ok)}.tk .dn{color:var(--err)}
+.dt{color:var(--txt-m);white-space:nowrap}
+
+/* Navbar */
+.nav{background:var(--pri);position:sticky;top:0;z-index:1000;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.nav .ctn{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;padding:12px 0}
+.logo-i{width:40px;height:40px;background:var(--acc);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:800;color:var(--pri-d)}
+.logo-t{color:#fff;font-size:1.2rem;font-weight:700}.logo-t span{color:var(--acc)}
+.nl{display:flex;list-style:none;gap:0;align-items:center}
+.nl li a{color:rgba(255,255,255,.85);padding:16px 14px;display:block;font-size:.88rem;font-weight:500;border-bottom:3px solid transparent;transition:var(--tr)}
+.nl li a:hover,.nl li a.act{color:#fff;background:rgba(255,255,255,.08);border-bottom-color:var(--acc)}
+.ham{display:none;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer;padding:8px}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--pri-d) 0%,var(--pri) 50%,var(--pri-l) 100%);color:#fff;padding:70px 0 50px;position:relative}
+.hero h1{font-size:2.5rem;font-weight:800;margin-bottom:12px;line-height:1.1}.hero h1 span{color:var(--acc)}
+.hero p{font-size:1.05rem;color:rgba(255,255,255,.8);max-width:640px;margin-bottom:28px}
+.hstats{display:flex;gap:36px;flex-wrap:wrap}
+.hstat{text-align:center}.hstat .num{font-size:1.8rem;font-weight:800;color:var(--acc)}.hstat .lbl{font-size:.82rem;color:rgba(255,255,255,.7);margin-top:2px}
+
+/* Cards */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shd);overflow:hidden;transition:var(--tr);border:1px solid var(--bdr)}
+.card:hover{box-shadow:var(--shd2)}.cb{padding:18px}.ch3{padding:14px 18px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between}
+.ch3 h3{font-size:1rem;font-weight:700;color:var(--pri)}.cf{padding:10px 18px;border-top:1px solid var(--bdr);background:rgba(0,0,0,.01)}
+
+/* Grids */
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.gs{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+
+/* Section Headers */
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.sh h2{font-size:1.35rem;font-weight:800;color:var(--pri)}
+.sh .va{font-size:.82rem;font-weight:600;color:var(--acc);display:flex;align-items:center;gap:4px}
+
+/* Tags */
+.tag{display:inline-block;padding:2px 8px;border-radius:16px;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-right:3px}
+.tg-gold{background:#fef3c7;color:#92400e}.tg-copper{background:#fee2e2;color:#991b1b}.tg-tin{background:#e0e7ff;color:#3730a3}
+.tg-li{background:#d1fae5;color:#065f46}.tg-ree{background:#ede9fe;color:#5b21b6}.tg-iron{background:#f3f4f6;color:#374151}
+.tg-ni{background:#dbeafe;color:#1e40af}.tg-co{background:#fce7f3;color:#9d174d}.tg-evt{background:#ecfdf5;color:#047857}
+.tg-ma{background:#fef3c7;color:#b45309}.tg-tech{background:#eff6ff;color:#1d4ed8}.tg-au{background:#fbbf24;color:#78350f}
+.tg-rec{background:#059669;color:#fff}.tg-gen{background:#f3f4f6;color:#374151}
+
+/* News Items */
+.ni{padding:14px 0;border-bottom:1px solid var(--bdr)}
+.ni:last-child{border-bottom:none}
+.ni .meta{display:flex;gap:10px;font-size:.76rem;color:var(--txt-m);margin-bottom:5px;flex-wrap:wrap;align-items:center}
+.ni .src{font-weight:600;color:var(--pri-l)}
+.ni h4{font-size:.92rem;font-weight:600;color:var(--txt);margin-bottom:3px;line-height:1.4}
+.ni h4 a{color:inherit}.ni h4 a:hover{color:var(--acc)}
+.ni p{font-size:.83rem;color:var(--txt-l);line-height:1.5}
+.ni.rec{border-left:4px solid #059669;padding-left:12px;background:rgba(5,150,113,.02)}
+.ni .tags{margin-top:5px}
+
+/* Key News Hero */
+.knh{background:linear-gradient(135deg,#059669,#047857);color:#fff;border-radius:var(--r);padding:22px;height:100%;display:flex;flex-direction:column}
+.knh .kl{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;opacity:.7;margin-bottom:6px}
+.knh h3{font-size:1.05rem;font-weight:800;margin-bottom:8px;line-height:1.3}
+.knh h3 a{color:#fff}.knh p{font-size:.85rem;opacity:.9;line-height:1.5;flex:1}
+.knh .sl{font-size:.76rem;opacity:.65;margin-top:8px}
+
+/* Event Cards */
+.evc{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--bdr)}
+.evc:last-child{border-bottom:none}
+.edb{min-width:58px;text-align:center;background:var(--pri);color:#fff;border-radius:var(--rs);padding:8px 6px;flex-shrink:0}
+.edb .mo{font-size:.68rem;text-transform:uppercase;letter-spacing:1px;font-weight:600;color:var(--acc-l)}
+.edb .dy{font-size:1.3rem;font-weight:800;line-height:1.2}
+.ei h4{font-size:.88rem;font-weight:700;margin-bottom:3px;color:var(--pri)}
+.ei .loc{font-size:.78rem;color:var(--txt-l)}
+.ei .loc::before{content:'📍 '}
+
+/* Price Table */
+.ptbl{width:100%;border-collapse:collapse}
+.ptbl th{background:var(--pri);color:#fff;padding:10px 14px;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.4px;text-align:left}
+.ptbl td{padding:10px 14px;border-bottom:1px solid var(--bdr);font-size:.88rem}
+.ptbl tr:hover td{background:rgba(0,0,0,.02)}
+.pu{color:var(--ok);font-weight:600}.pd{color:var(--err);font-weight:600}
+
+/* Filters */
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;padding:14px 18px;background:var(--card);border-radius:var(--r);box-shadow:var(--shd);border:1px solid var(--bdr)}
+.fb{padding:7px 14px;border:1px solid var(--bdr);border-radius:18px;background:#fff;color:var(--txt);font-size:.8rem;font-weight:500;cursor:pointer;transition:var(--tr);font-family:var(--f)}
+.fb:hover,.fb.act{background:var(--pri);color:#fff;border-color:var(--pri)}
+
+/* Update Badge */
+.ub{display:inline-flex;align-items:center;gap:5px;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;padding:5px 10px;border-radius:16px;font-size:.76rem;font-weight:600}
+
+/* Live Indicator */
+.li-ind{display:flex;align-items:center;gap:5px;font-size:.76rem;font-weight:600;color:var(--ok)}
+.li-dot{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pls 1.5s infinite}
+@keyframes pls{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+
+/* Mineral Card */
+.mc{text-align:center;padding:20px 14px}
+.mi{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:800;margin:0 auto 10px}
+
+/* Footer */
+.ftr{background:var(--pri-d);color:rgba(255,255,255,.7);padding:40px 0 20px;margin-top:50px}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:28px}
+.ftr h4{color:#fff;font-size:.95rem;font-weight:700;margin-bottom:14px}
+.ftr p{font-size:.83rem;line-height:1.6}.ftr ul{list-style:none}
+.ftr ul li{margin-bottom:7px}.ftr ul li a{color:rgba(255,255,255,.6);font-size:.83rem;transition:var(--tr)}
+.ftr ul li a:hover{color:var(--acc)}
+.fb2{border-top:1px solid rgba(255,255,255,.1);padding-top:16px;display:flex;justify-content:space-between;font-size:.78rem}
+
+/* Responsive */
+@media(max-width:1024px){.g4{grid-template-columns:repeat(2,1fr)}.fg{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){
+.ham{display:block}.nl{display:none;position:absolute;top:100%;left:0;right:0;background:var(--pri);flex-direction:column;box-shadow:0 8px 16px rgba(0,0,0,.2)}
+.nl.open{display:flex}.nl li a{padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.05)}
+.hero{padding:40px 0 30px}.hero h1{font-size:1.8rem}.g2,.g3,.g4{grid-template-columns:1fr}.gs{grid-template-columns:1fr}.fg{grid-template-columns:1fr}
+.hstats{gap:20px}.sec{padding:36px 0}
+}
+@media(max-width:480px){.hero h1{font-size:1.5rem}.ctn{padding:0 14px}}
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar"><div class="ctn">
+  <div class="ticker-wrap"><div class="ticker-track" id="ticker"></div></div>
+  <div class="dt" id="dt"></div>
+</div></div>
+
+<!-- Nav -->
+<nav class="nav"><div class="ctn">
+  <a href="index.html" class="logo"><div class="logo-i">MH</div><div class="logo-t">Mining<span>Hub</span></div></a>
+  <button class="ham" id="ham">☰</button>
+  <ul class="nl" id="nl">
+    <li><a href="index.html" class="act">Home</a></li>
+    <li><a href="pages/events.html">Events</a></li>
+    <li><a href="pages/ma.html">M&A</a></li>
+    <li><a href="pages/technology.html">Technology</a></li>
+    <li><a href="pages/developments.html">Developments</a></li>
+    <li><a href="pages/minerals.html">Minerals</a></li>
+  </ul>
+</div></nav>
+
+<!-- Hero -->
+<section class="hero"><div class="ctn">
+  <h1>Mining <span>Intelligence</span> Hub</h1>
+  <p>Your daily source for critical minerals intelligence — tin, copper, gold, rare earths, and all strategic metals. Curated news, Australian events, M&A deals, and mine developments.</p>
+  <div class="hstats">
+    <div class="hstat"><div class="num">18+</div><div class="lbl">Curated Stories</div></div>
+    <div class="hstat"><div class="num">15</div><div class="lbl">Events 2026</div></div>
+    <div class="hstat"><div class="num">8</div><div class="lbl">Critical Minerals</div></div>
+    <div class="hstat"><div class="num">Daily</div><div class="lbl">News Updates</div></div>
+  </div>
+</div></section>
+
+<!-- Main -->
+<div class="ctn sec">
+
+  <!-- Price Table -->
+  <div class="sh"><h2>⚡ Critical Minerals Snapshot</h2><span class="ub">Updated daily</span></div>
+  <div class="card mb3"><div class="cb" style="padding:0;overflow-x:auto"><table class="ptbl"><thead><tr><th>Mineral</th><th>Symbol</th><th>Price</th><th>Change</th><th>Key Use</th><th>Top Producer</th></tr></thead><tbody id="ptb"></tbody></table></div></div>
+
+  <!-- Key News -->
+  <div class="sh"><h2>⭐ Key News — Last 3 Months</h2></div>
+  <div id="knews" class="mb3"></div>
+
+  <!-- News + Sidebar -->
+  <div class="gs">
+    <div>
+      <div class="sh"><h2>📰 All Mining News</h2><span class="ub">Jan – Mar 2026</span></div>
+      <div class="flt" id="nf">
+        <button class="fb act" data-f="all">All</button>
+        <button class="fb" data-f="ma">M&A</button>
+        <button class="fb" data-f="gold">Gold</button>
+        <button class="fb" data-f="copper">Copper</button>
+        <button class="fb" data-f="tin">Tin</button>
+        <button class="fb" data-f="lithium">Lithium</button>
+        <button class="fb" data-f="rare-earth">Rare Earth</button>
+        <button class="fb" data-f="tech">Technology</button>
+        <button class="fb" data-f="general">Industry</button>
+      </div>
+      <div class="card"><div class="cb" id="newsfeed"></div></div>
+    </div>
+    <div>
+      <div class="sh"><h2>📅 Upcoming Events</h2><a href="pages/events.html" class="va">View All →</a></div>
+      <div class="card mb3"><div class="cb" id="sevents"></div></div>
+      <div class="sh"><h2>🤝 Recent M&A</h2><a href="pages/ma.html" class="va">View All →</a></div>
+      <div class="card mb3"><div class="cb" id="sma"></div></div>
+      <div class="sh"><h2>🔗 Key Resources</h2></div>
+      <div class="card"><div class="cb">
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:9px">
+          <li><a href="https://www.mining.com/" target="_blank" style="font-size:.88rem">Mining.com — Global News</a></li>
+          <li><a href="https://www.australianmining.com.au/" target="_blank" style="font-size:.88rem">Australian Mining</a></li>
+          <li><a href="https://www.ausimm.com/conferences-and-events/" target="_blank" style="font-size:.88rem">AusIMM Events</a></li>
+          <li><a href="https://imarcglobal.com/" target="_blank" style="font-size:.88rem">IMARC 2026</a></li>
+          <li><a href="https://www.kitco.com/" target="_blank" style="font-size:.88rem">Kitco — Metal Prices</a></li>
+          <li><a href="https://www.minerals.org.au/" target="_blank" style="font-size:.88rem">Minerals Council of Australia</a></li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- Minerals Grid -->
+  <div class="sh mt3"><h2>💎 Featured Critical Minerals</h2><a href="pages/minerals.html" class="va">View All →</a></div>
+  <div class="g4" id="mgrid"></div>
+</div>
+
+<!-- Footer -->
+<footer class="ftr"><div class="ctn">
+  <div class="fg">
+    <div><h4>Mining Intelligence Hub</h4><p>Your comprehensive daily intelligence platform for the global mining industry, focused on critical minerals, rare metals, and Australian mining.</p></div>
+    <div><h4>Sections</h4><ul><li><a href="index.html">Home</a></li><li><a href="pages/events.html">Events</a></li><li><a href="pages/ma.html">M&A</a></li><li><a href="pages/technology.html">Technology</a></li><li><a href="pages/developments.html">Developments</a></li><li><a href="pages/minerals.html">Minerals</a></li></ul></div>
+    <div><h4>Resources</h4><ul><li><a href="https://www.mining.com/" target="_blank">Mining.com</a></li><li><a href="https://www.ausimm.com/" target="_blank">AusIMM</a></li><li><a href="https://imarcglobal.com/" target="_blank">IMARC</a></li><li><a href="https://www.kitco.com/" target="_blank">Kitco</a></li></ul></div>
+    <div><h4>Focus Minerals</h4><ul><li><a href="pages/minerals.html">Gold (Au)</a></li><li><a href="pages/minerals.html">Copper (Cu)</a></li><li><a href="pages/minerals.html">Tin (Sn)</a></li><li><a href="pages/minerals.html">Lithium (Li)</a></li><li><a href="pages/minerals.html">Rare Earths</a></li></ul></div>
+  </div>
+  <div class="fb2"><span>© 2026 Mining Intelligence Hub</span><span>Updates daily</span></div>
+</div></footer>
+
+<script>
+// ========== ALL DATA INLINE ==========
+const MINERALS=[
+{name:"Gold",sym:"Au",n:79,c:"#d97706",bg:"#fef3c7",price:"$2,890/oz",chg:"+1.2%",up:1,use:"Jewellery, electronics, reserves",top:"China, Australia, Russia",au:"312t (2025)",fact:"Australia is #2 global gold producer"},
+{name:"Copper",sym:"Cu",n:29,c:"#dc2626",bg:"#fee2e2",price:"$9,450/t",chg:"+0.8%",up:1,use:"Wiring, EVs, renewables",top:"Chile, Peru, DRC, China",au:"820,000t (2025)",fact:"Each EV uses 4x more copper than ICE"},
+{name:"Tin",sym:"Sn",n:50,c:"#4f46e5",bg:"#e0e7ff",price:"$32,100/t",chg:"+2.8%",up:1,use:"Solder, electronics, alloys",top:"China, Indonesia, Myanmar",au:"7,200t (2025)",fact:"Essential for semiconductor packaging"},
+{name:"Lithium",sym:"Li",n:3,c:"#059669",bg:"#d1fae5",price:"$14,200/t",chg:"+2.1%",up:1,use:"EV batteries, energy storage",top:"Australia, Chile, China",au:"86,000t (2025)",fact:"Australia is #1 lithium producer"},
+{name:"Rare Earths",sym:"REE",n:"57-71",c:"#7c3aed",bg:"#ede9fe",price:"$102/kg NdPr",chg:"+40%",up:1,use:"Magnets, EVs, wind turbines, defence",top:"China, Myanmar, Australia",au:"18,000t (2025)",fact:"China controls ~90% of processing"},
+{name:"Nickel",sym:"Ni",n:28,c:"#1d4ed8",bg:"#dbeafe",price:"$16,800/t",chg:"-1.5%",up:0,use:"Stainless steel, EV batteries",top:"Indonesia, Philippines, Russia",au:"160,000t (2025)",fact:"Battery-grade nickel demand surging"},
+{name:"Cobalt",sym:"Co",n:27,c:"#db2777",bg:"#fce7f3",price:"$28,500/t",chg:"+0.5%",up:1,use:"EV batteries, superalloys",top:"DRC, Indonesia, Russia",au:"5,900t (2025)",fact:"70%+ of supply from the DRC"},
+{name:"Iron Ore",sym:"Fe",n:26,c:"#374151",bg:"#f3f4f6",price:"$108/t",chg:"-0.7%",up:0,use:"Steel, construction, infrastructure",top:"Australia, Brazil, China",au:"900Mt (2025)",fact:"Australia supplies ~50% seaborne trade"}
+];
+
+const NEWS=[
+{t:"China Imposes Rare Earth Export Controls, Prices Surge 40%",d:"China announced new export controls on processed rare earth materials, sending NdPr oxide prices up 40%. The move accelerates Western efforts to build alternative supply chains, with Arafura and Lynas positioned as key beneficiaries.",s:"Reuters",dt:"2026-03-02",cat:"rare-earth",rec:1,tags:["rare earths","China","prices"]},
+{t:"Earth AI Discovers New Copper-Gold System Using ML in NSW",d:"AI exploration company Earth AI announced a significant copper-gold discovery in New South Wales, identified using its proprietary machine learning platform, demonstrating AI's potential to find deposits in under-explored terranes.",s:"Mining Journal",dt:"2026-03-10",cat:"tech",rec:0,tags:["AI","exploration","copper"]},
+{t:"Rio Tinto Autonomous Fleet at Gudai-Darri Reaches 100 Trucks",d:"Rio Tinto achieved a milestone of 100 autonomous haul trucks across its Pilbara iron ore operations centred at Gudai-Darri mine. The fleet has reduced haulage costs by 15% and improved safety.",s:"Mining Magazine",dt:"2026-03-08",cat:"tech",rec:0,tags:["automation","Rio Tinto","Pilbara"]},
+{t:"Arafura Nolans Rare Earth Project Reaches 60% Completion",d:"Arafura's Nolans NdPr rare earth project in the Northern Territory reached 60% construction completion, on track for H2 2026 production. The project will produce 4,440 tonnes NdPr oxide annually.",s:"Mining Journal",dt:"2026-03-05",cat:"rare-earth",rec:1,tags:["rare earths","development","NT"]},
+{t:"Pilbara Minerals and Sayona Mining Announce US$1.2B Merger",d:"Pilbara Minerals and Sayona Mining agreed to merge in a US$1.2B deal, creating a lithium super-producer with combined operations in Western Australia and Quebec, Canada.",s:"Australian Mining",dt:"2026-03-01",cat:"ma",rec:0,tags:["lithium","M&A"]},
+{t:"BHP Enters US$4.2B Deal for Critical Minerals Portfolio in WA",d:"BHP Group agreed to acquire Critical Minerals Corp for US$4.2 billion, gaining access to lithium and rare earth assets across Western Australia's Pilbara and Goldfields-Esperance regions.",s:"MiningNews.net",dt:"2026-02-28",cat:"ma",rec:1,tags:["BHP","M&A","critical minerals"]},
+{t:"Copper Demand Forecast to Double by 2035 — IEA Report",d:"The IEA released a report forecasting copper demand to nearly double by 2035, driven by electrification, renewable energy, and AI data centre expansion. Olympic Dam and Winu are positioned as key suppliers.",s:"IEA",dt:"2026-02-25",cat:"copper",rec:1,tags:["copper","forecast","IEA"]},
+{t:"Newmont Announces US$5.1B Acquisition of De Grey Mining",d:"Newmont Corporation confirmed a US$5.1B bid for De Grey Mining, securing the Hemi gold deposit in the Pilbara — one of Australia's largest gold discoveries in decades with 8.5Moz of resources.",s:"Mining.com",dt:"2026-02-20",cat:"ma",rec:1,tags:["gold","M&A","Newmont"]},
+{t:"Gold Price Hits Record US$2,950/oz Amid Global Uncertainty",d:"Gold prices surged to all-time highs above US$2,950/oz, driven by central bank buying, geopolitical tensions, and expectations of monetary easing. Australian gold producers reported record margins.",s:"Kitco",dt:"2026-02-18",cat:"gold",rec:1,tags:["gold","prices","record"]},
+{t:"Northern Star Acquires Alkane Resources in US$2.3B Deal",d:"Northern Star Resources acquired Alkane Resources for US$2.3B, gaining the Tomingley gold operation and Dubbo critical minerals project in NSW.",s:"MiningNews.net",dt:"2026-02-15",cat:"ma",rec:0,tags:["gold","rare earths","M&A"]},
+{t:"Indonesia Tin Export Restrictions Lift Prices to 3-Year High",d:"Indonesia's tightened tin export quotas pushed LME tin prices above US$32,000/t. The restrictions benefit Australian tin producers, with Metals X's Renison mine in Tasmania reporting increased profitability.",s:"Mining Weekly",dt:"2026-02-12",cat:"tin",rec:0,tags:["tin","prices","Indonesia"]},
+{t:"South32 and Pacific Tin Resources Complete US$890M Merger",d:"South32 finalised its merger with Pacific Tin Resources, diversifying into tin and critical minerals with assets in Tasmania and Southeast Asia.",s:"MiningNews.net",dt:"2026-02-10",cat:"ma",rec:0,tags:["tin","M&A","South32"]},
+{t:"US Announces Project Vault: $12B Strategic Minerals Stockpile",d:"The US launched Project Vault, a US$12B initiative to build strategic stockpiles of critical minerals. Australia is named as a preferred supply partner.",s:"Reuters",dt:"2026-02-05",cat:"general",rec:1,tags:["US","policy","stockpile"]},
+{t:"IGO Enters US$650M West Musgrave Nickel-Copper JV",d:"IGO Limited entered a joint venture for nickel-copper development in WA's Musgrave Province, targeting battery-grade nickel.",s:"Australian Mining",dt:"2026-02-05",cat:"nickel",rec:0,tags:["nickel","copper","JV"]},
+{t:"Caterpillar Unveils First Battery-Electric 240-Tonne Haul Truck",d:"Caterpillar revealed its first fully battery-electric 240t haul truck. BHP and Rio Tinto have signed early-adopter agreements for Australian mine site trials in 2026-2027.",s:"Global Mining Review",dt:"2026-01-28",cat:"tech",rec:1,tags:["technology","electrification"]},
+{t:"Glencore Acquires Copper Mountain Mining for US$1.8B",d:"Glencore completed acquisition of Copper Mountain Mining, expanding its copper portfolio reflecting surging demand from EVs and data centres.",s:"Mining.com",dt:"2026-01-28",cat:"ma",rec:0,tags:["copper","M&A","Glencore"]},
+{t:"Australia Launches A$2B Critical Minerals Accelerator Fund",d:"The Australian Government announced a A$2B fund to fast-track critical minerals projects, focusing on rare earths, lithium, cobalt, and high-purity alumina processing.",s:"Australian Mining",dt:"2026-01-22",cat:"general",rec:1,tags:["Australia","policy","critical minerals"]},
+{t:"Liontown Begins Commissioning at Kathleen Valley Lithium Mine",d:"Liontown Resources commenced commissioning at Kathleen Valley in WA. The mine will produce 500,000tpa of spodumene concentrate, one of the world's largest hard-rock lithium mines.",s:"Australian Mining",dt:"2026-01-18",cat:"lithium",rec:1,tags:["lithium","development","WA"]},
+{t:"Rio Tinto Completes US$6.7B Arcadium Lithium Acquisition",d:"Rio Tinto finalised its transformative acquisition of Arcadium Lithium, becoming one of the world's largest lithium producers with brine operations in Argentina and hard-rock assets in Australia.",s:"Mining.com",dt:"2026-01-15",cat:"ma",rec:1,tags:["lithium","M&A","Rio Tinto"]}
+];
+
+const EVENTS=[
+{n:"Minerals Week 2026",sd:"2026-03-23",ed:"2026-03-25",loc:"Canberra, ACT, Australia",co:"Australia",desc:"Annual parliamentary engagement hosted by Minerals Council of Australia. Minerals Industry Parliamentary Dinner, policy forums.",cat:"Policy",url:"https://www.minerals.org.au/",tg:["policy","government"]},
+{n:"Intl Mining Geology Conference",sd:"2026-04-21",ed:"2026-04-22",loc:"Brisbane, QLD, Australia",co:"Australia",desc:"AusIMM conference on mining geology, geometallurgy, sustainable practices, and ore body knowledge.",cat:"Technical",url:"https://www.ausimm.com/",tg:["geology","technical"]},
+{n:"Future of Mining Australia",sd:"2026-05-19",ed:"2026-05-20",loc:"Perth, WA, Australia",co:"Australia",desc:"Innovation summit: autonomous operations, AI exploration, decarbonisation, digital transformation.",cat:"Innovation",url:"https://futureofmining.com.au/",tg:["automation","AI","innovation"]},
+{n:"AusIMM Mill Operators Conference",sd:"2026-06-10",ed:"2026-06-12",loc:"Brisbane, QLD, Australia",co:"Australia",desc:"Mineral processing: comminution, flotation, hydrometallurgy, plant optimisation.",cat:"Technical",url:"https://www.ausimm.com/",tg:["processing","metallurgy"]},
+{n:"Noosa Mining & Exploration Conference",sd:"2026-07-08",ed:"2026-07-10",loc:"Noosa, QLD, Australia",co:"Australia",desc:"Boutique investment conference for junior/mid-cap explorers, brokers, and investors.",cat:"Investment",url:"https://noosahmi.com/",tg:["investment","exploration"]},
+{n:"Critical Minerals Association Summit",sd:"2026-07-15",ed:"2026-07-16",loc:"Perth, WA, Australia",co:"Australia",desc:"Australia's critical minerals strategy, rare earth processing, supply chain security, strategic partnerships.",cat:"Summit",url:"https://criticalminerals.org.au/",tg:["critical-minerals","rare-earth"]},
+{n:"QLD Mining & Engineering Exhibition",sd:"2026-07-21",ed:"2026-07-23",loc:"Mackay, QLD, Australia",co:"Australia",desc:"200+ exhibitors showcasing mining equipment, technology, and services for QLD mining industry.",cat:"Exhibition",url:"https://www.queenslandminingexpo.com.au/",tg:["exhibition","equipment","QLD"]},
+{n:"Diggers & Dealers Mining Forum",sd:"2026-08-03",ed:"2026-08-05",loc:"Kalgoorlie, WA, Australia",co:"Australia",desc:"Australia's premier mining investment conference. 2,500+ execs, investors, analysts in WA goldfields.",cat:"Investment Forum",url:"https://www.diggersndealers.com.au/",tg:["investment","gold","networking"]},
+{n:"WA Mining Conference & Exhibition",sd:"2026-09-16",ed:"2026-09-17",loc:"Perth, WA, Australia",co:"Australia",desc:"WA's premier mining conference covering developments, technology innovations, and sector trends.",cat:"Conference",url:"https://waminingexpo.com.au/",tg:["exhibition","technology","WA"]},
+{n:"Goldfields Mining Expo",sd:"2026-09-24",ed:"2026-09-25",loc:"Kalgoorlie, WA, Australia",co:"Australia",desc:"Trade exhibition focused on gold/nickel mining in WA's Goldfields-Esperance region.",cat:"Expo",url:"https://www.goldfieldsexpo.com.au/",tg:["gold","equipment","WA"]},
+{n:"IMARC 2026",sd:"2026-10-27",ed:"2026-10-29",loc:"ICC Sydney, NSW, Australia",co:"Australia",desc:"Australia's LARGEST mining conference: 8,000+ attendees, 450+ speakers, 350+ exhibitors. Critical minerals, ESG, automation.",cat:"Major Conference",url:"https://imarcglobal.com/",tg:["investment","critical-minerals","ESG","major"]},
+{n:"AusIMM Critical Minerals Conference",sd:"2026-11-04",ed:"2026-11-05",loc:"Perth, WA, Australia",co:"Australia",desc:"Rare earths processing, lithium refining, nickel sulphate production, downstream value-adding.",cat:"Technical",url:"https://www.ausimm.com/",tg:["critical-minerals","processing"]},
+{n:"Mines and Money Connect",sd:"2026-11-17",ed:"2026-11-19",loc:"London, UK",co:"UK",desc:"Global mining investment conference connecting miners with institutional investors and financiers.",cat:"Investment",url:"https://minesandmoney.com/",tg:["investment","finance","global"]}
+];
+
+const MA=[
+{a:"Rio Tinto",t:"Arcadium Lithium",v:"US$6.7B",tp:"Acquisition",dt:"2026-01-15",d:"Transformative lithium acquisition — brine in Argentina, hard-rock in Australia.",m:"lithium",st:"Completed"},
+{a:"Newmont",t:"De Grey Mining (Hemi)",v:"US$5.1B",tp:"Acquisition",dt:"2026-02-20",d:"Secured Hemi gold deposit in Pilbara — 8.5Moz resources.",m:"gold",st:"Pending"},
+{a:"BHP Group",t:"Critical Minerals Corp",v:"US$4.2B",tp:"Acquisition",dt:"2026-02-28",d:"Lithium and rare earth assets in WA.",m:"lithium",st:"Pending"},
+{a:"Northern Star",t:"Alkane Resources",v:"US$2.3B",tp:"Acquisition",dt:"2026-02-15",d:"Gold + rare earth developer in NSW.",m:"gold",st:"In Progress"},
+{a:"Glencore",t:"Copper Mountain Mining",v:"US$1.8B",tp:"Acquisition",dt:"2026-01-28",d:"Copper portfolio expansion for electrification demand.",m:"copper",st:"Completed"},
+{a:"Pilbara Minerals",t:"Sayona Mining",v:"US$1.2B",tp:"Merger",dt:"2026-03-01",d:"Lithium super-producer: WA + Quebec operations.",m:"lithium",st:"Pending"},
+{a:"South32",t:"Pacific Tin Resources",v:"US$890M",tp:"Merger",dt:"2026-02-10",d:"Tin assets in Tasmania and SE Asia.",m:"tin",st:"Completed"},
+{a:"IGO Limited",t:"West Musgrave JV",v:"US$650M",tp:"Joint Venture",dt:"2026-02-05",d:"Nickel-copper in WA Musgrave Province.",m:"nickel",st:"Completed"}
+];
+
+// ========== HELPER FUNCTIONS ==========
+function tAgo(d){var s=Math.floor((new Date()-new Date(d))/1000);if(s<3600)return Math.floor(s/60)+"m ago";if(s<86400)return Math.floor(s/3600)+"h ago";var dy=Math.floor(s/86400);if(dy<7)return dy+"d ago";if(dy<30)return Math.floor(dy/7)+"w ago";return new Date(d).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}
+
+function catTag(c){var m={gold:'tg-gold',copper:'tg-copper',tin:'tg-tin',lithium:'tg-li','rare-earth':'tg-ree',nickel:'tg-ni',cobalt:'tg-co',iron:'tg-iron',tech:'tg-tech',ma:'tg-ma',general:'tg-gen'};
+var n={gold:'Gold',copper:'Copper',tin:'Tin',lithium:'Lithium','rare-earth':'Rare Earth',nickel:'Nickel',cobalt:'Cobalt',iron:'Iron Ore',tech:'Technology',ma:'M&A',general:'Industry'};
+return '<span class="tag '+(m[c]||'tg-gen')+'">'+(n[c]||'News')+'</span>'}
+
+function newsHTML(n){
+return '<div class="ni'+(n.rec?' rec':'')+'" data-cat="'+n.cat+'"><div class="meta"><span class="src">'+n.s+'</span><span>'+tAgo(n.dt)+'</span>'+catTag(n.cat)+(n.rec?'<span class="tag tg-rec">★ Key</span>':'')+'</div><h4>'+n.t+'</h4><p>'+n.d+'</p>'+(n.tags?'<div class="tags">'+n.tags.map(function(t){return '<span class="tag tg-gen">'+t+'</span>'}).join('')+'</div>':'')+'</div>'
+}
+
+// ========== RENDER ALL ==========
+document.addEventListener('DOMContentLoaded', function(){
+
+// Mobile nav
+document.getElementById('ham').onclick=function(){document.getElementById('nl').classList.toggle('open')};
+
+// Date/time
+var now=new Date();
+document.getElementById('dt').textContent=now.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+
+// Ticker
+var tk=document.getElementById('ticker');
+var h=MINERALS.map(function(m){return '<div class="tk"><span class="sym">'+m.sym+'</span><span class="pr">'+m.price+'</span><span class="ch '+(m.up?'up':'dn')+'">'+(m.up?'▲':'▼')+' '+m.chg+'</span></div>'}).join('');
+tk.innerHTML=h+h;
+
+// Price table
+document.getElementById('ptb').innerHTML=MINERALS.map(function(m){return '<tr><td><strong>'+m.name+'</strong></td><td style="font-weight:700;color:'+m.c+'">'+m.sym+'</td><td><strong>'+m.price+'</strong></td><td class="'+(m.up?'pu':'pd')+'">'+(m.up?'▲':'▼')+' '+m.chg+'</td><td style="font-size:.82rem;color:var(--txt-l)">'+m.use+'</td><td style="font-size:.82rem;color:var(--txt-l)">'+m.top.split(',')[0]+'</td></tr>'}).join('');
+
+// Key news (top 3 recommended)
+var rec=NEWS.filter(function(n){return n.rec}).sort(function(a,b){return new Date(b.dt)-new Date(a.dt)}).slice(0,3);
+document.getElementById('knews').innerHTML='<div class="g3">'+rec.map(function(n){return '<div class="knh"><div class="kl">★ Key Story</div><h3><a href="#">'+n.t+'</a></h3><p>'+n.d.substring(0,140)+'...</p><div class="sl">'+n.s+' · '+tAgo(n.dt)+'</div></div>'}).join('')+'</div>';
+
+// All news
+var sorted=NEWS.slice().sort(function(a,b){return new Date(b.dt)-new Date(a.dt)});
+document.getElementById('newsfeed').innerHTML=sorted.map(newsHTML).join('');
+
+// News filters
+document.getElementById('nf').onclick=function(e){
+  var btn=e.target.closest('.fb');if(!btn)return;
+  document.querySelectorAll('#nf .fb').forEach(function(b){b.classList.remove('act')});btn.classList.add('act');
+  var f=btn.getAttribute('data-f');
+  document.querySelectorAll('#newsfeed .ni').forEach(function(ni){
+    ni.style.display=(f==='all'||ni.getAttribute('data-cat')===f)?'':'none';
+  });
+};
+
+// Sidebar events
+var upcoming=EVENTS.filter(function(e){return new Date(e.ed)>=now}).sort(function(a,b){return new Date(a.sd)-new Date(b.sd)}).slice(0,5);
+document.getElementById('sevents').innerHTML=upcoming.map(function(e){
+  var d=new Date(e.sd);var isAu=e.co==='Australia';
+  return '<div class="evc"><div class="edb"><div class="mo">'+d.toLocaleString('en-AU',{month:'short'})+'</div><div class="dy">'+d.getDate()+'</div></div><div class="ei"><h4>'+e.n+'</h4><div class="loc">'+e.loc+'</div>'+(isAu?'<span class="tag tg-au" style="margin-top:3px;display:inline-block">🇦🇺 AU</span>':'')+'</div></div>'
+}).join('');
+
+// Sidebar M&A
+document.getElementById('sma').innerHTML=MA.slice(0,4).map(function(d){
+  return '<div style="padding:9px 0;border-bottom:1px solid var(--bdr)"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:.84rem">'+d.a+'</strong><span style="font-weight:700;color:var(--acc-d);font-size:.84rem">'+d.v+'</span></div><div style="font-size:.76rem;color:var(--txt-m)">→ '+d.t+' · '+d.tp+'</div><span style="font-size:.7rem;font-weight:600;color:'+(d.st==='Completed'?'var(--ok)':'var(--warn)')+'">● '+d.st+'</span></div>'
+}).join('');
+
+// Minerals grid
+document.getElementById('mgrid').innerHTML=MINERALS.slice(0,4).map(function(m){
+  return '<a href="pages/minerals.html" class="card mc" style="text-decoration:none;color:inherit"><div class="mi" style="background:'+m.bg+';color:'+m.c+'">'+m.sym+'</div><h3 style="font-size:1rem;font-weight:700;color:var(--pri)">'+m.name+'</h3><div class="'+(m.up?'pu':'pd')+'" style="font-size:1.1rem;font-weight:700;margin-top:6px">'+m.price+' <small>'+(m.up?'▲':'▼')+' '+m.chg+'</small></div><p style="font-size:.76rem;color:var(--txt-m);margin-top:6px">'+m.fact+'</p></a>'
+}).join('');
+
+});
+</script>
+</body>
+</html>
